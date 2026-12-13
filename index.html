@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#dce3e1"><meta name="description" content="畫一痕、一點、一芥、兩三粒。走進自己的水墨雪湖，讀張岱《湖心亭看雪》。">
+  <title>湖心亭看雪｜入畫</title><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <canvas id="world" aria-label="可行舟的三維西湖雪景"></canvas>
+  <div id="vignette" aria-hidden="true"></div><div id="sceneFade" aria-hidden="true"></div>
+  <div id="loading"><span class="seal">雪</span><p>正在鋪開一湖雪色</p><small>初次載入，請稍候。</small></div>
+  <main id="game" hidden>
+    <header id="hud" hidden><div class="chapter"><span class="seal small">雪</span><div><small id="chapterLabel">卷一・雪落西湖</small><strong id="taskLabel">聽雪入境</strong></div></div><nav aria-label="遊戲工具"><button id="audioBtn" aria-label="關閉聲音" title="聲音">聲音 開</button><button id="saveBtn">存檔</button><button id="journalBtn">手札</button><button id="helpBtn" aria-label="操作說明">？</button></nav></header>
+    <section id="titleScreen" aria-labelledby="gameTitle"><div class="title-meta"><span>張岱・西湖・崇禎五年</span><span>互動閱讀 / 入畫行舟</span></div><div class="title-main"><p class="eyebrow">一湖雪色，一場知己的偶遇</p><h1 id="gameTitle">湖心亭<span>看雪</span></h1><p class="title-copy">畫下幾筆，<br>坐進自己的小舟。</p><div class="title-actions"><button class="primary" id="startBtn">啟卷入雪 <span>開始旅程</span></button><button class="quiet" id="resumeBtn" hidden>續讀上次的雪夜</button></div></div><div class="title-footer"><span>戴上耳機，聽見聲音慢慢消失。</span><span>電腦・平板皆可　／　隨時自動存檔</span></div><div class="vertical-mark" aria-hidden="true">天地之間，惟餘幾筆。</div></section>
+    <button id="staminaHUD" class="stamina-hud" hidden aria-label="體力5格"></button>
+    <div id="sceneCaption" aria-live="polite"></div>
+    <section id="dialogue" hidden aria-label="課文與人物對話"><div class="speaker-row"><span id="speaker">張岱</span><span id="textType">課文原文</span></div><p id="dialogueText"></p><div class="dialogue-footer"><span id="dialogueNote"></span><button id="nextBtn" class="next">繼續</button></div></section>
+    <section id="taskPanel" class="paper-panel" hidden aria-live="polite"></section>
+    <section id="drawingPanel" hidden><div class="draw-toolbar"><div class="draw-focus"><div class="draw-wording"><small>把文字，畫成風景</small><h2 id="drawTitle">長堤一痕</h2></div><div id="drawSteps" aria-label="作畫進度"></div></div><button id="drawUndo">重畫這一筆</button></div><div class="drawing-surface"><canvas id="inkCanvas" aria-label="水墨作畫區，可用滑鼠或手指作畫"></canvas><span class="paper-corner" aria-hidden="true">西湖雪意</span></div><div class="draw-footer"><p id="drawHint"></p><button id="drawNext" class="primary">落筆完成</button></div></section>
+    <section id="sailUI" hidden><div class="sail-goal"><span id="sailGoal">湖心亭</span><strong id="distance">尚有 50 丈</strong><small id="sailHint">向前划槳，靠近遠處的一點。</small></div><div id="joystick" role="group" aria-label="划船搖桿"><div class="joy-ring"><span>划</span></div><div id="joyKnob"></div></div><div class="sail-buttons"><button id="lookWide">回望雪湖</button><button id="sailGuide">循亭而行</button></div><p class="sail-instructions">W／↑ 划槳　A、D 轉舵　S 煞船　拖曳畫面看景</p></section>
+    <div id="guestSpeech" class="guest-speech" hidden><small>？？？</small><p>湖中焉得更有此人！</p></div>
+    <div id="toast" role="status"></div>
+    <div id="modal" class="modal" hidden><section class="modal-paper" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="關閉">×</button><h2 id="modalTitle"></h2><div id="modalBody"></div></section></div>
+  </main>
+  <noscript>這段雪夜旅程需要啟用 JavaScript。</noscript>
+  <audio id="waterSound" src="./assets/summer_beach1.mp3" preload="metadata" loop hidden></audio>
+  <audio id="backgroundMusic" src="./assets/The_Silent_Ascent.mp3" preload="metadata" loop hidden></audio>
+  <script type="module" src="./app.js"></script>
+</body></html>
